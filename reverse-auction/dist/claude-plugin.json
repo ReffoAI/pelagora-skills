@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "name": "pelagora-reverse-auction",
+  "display_name": "Reverse Auction",
+  "description": "Post what you want to buy with a budget. Sellers compete in a reverse auction to win your business.",
+  "version": "1.0.0",
+  "author": "reffo",
+  "mcp_server": {
+    "package": "@pelagora/mcp",
+    "description": "Pelagora Beacon MCP Server — provides tools for the reverse auction skill"
+  },
+  "tools": [
+    "create_want",
+    "list_wants",
+    "get_want",
+    "update_want",
+    "cancel_want",
+    "search_wants",
+    "send_bid",
+    "list_bids",
+    "get_bid",
+    "respond_to_bid",
+    "withdraw_bid",
+    "mark_bid_sold"
+  ],
+  "prompts": [
+    "post-a-want",
+    "fulfill-a-want"
+  ],
+  "categories": [
+    "commerce",
+    "marketplace",
+    "p2p"
+  ],
+  "documentation_url": "https://github.com/reffo/reffo-skill-reverse-auction"
+}

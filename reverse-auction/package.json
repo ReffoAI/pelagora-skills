@@ -1,0 +1,49 @@
+{
+  "name": "@pelagora/skill-reverse-auction",
+  "version": "1.0.0",
+  "description": "Reverse auction skill for the Pelagora network — buyers post wants with budgets, sellers compete to win",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "lint": "tsc --noEmit",
+    "export": "node dist/export-cli.js"
+  },
+  "keywords": [
+    "pelagora",
+    "skill",
+    "reverse-auction",
+    "p2p",
+    "marketplace",
+    "commerce"
+  ],
+  "license": "AGPL-3.0-only",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@pelagora/pim-protocol": "^0.2.1",
+    "express": "^4.21.0",
+    "uuid": "^11.0.0"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.12",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.10.0",
+    "@types/uuid": "^10.0.0",
+    "better-sqlite3": "^11.7.0",
+    "typescript": "^5.7.0"
+  },
+  "peerDependencies": {
+    "better-sqlite3": "^11.0.0"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ReffoAI/pelagora-skills.git",
+    "directory": "reverse-auction"
+  }
+}

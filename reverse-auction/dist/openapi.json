@@ -1,0 +1,170 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Pelagora Reverse Auction",
+    "description": "Post what you want to buy with a budget. Sellers compete in a reverse auction to win your business.",
+    "version": "1.0.0",
+    "contact": {
+      "name": "reffo"
+    }
+  },
+  "servers": [
+    {
+      "url": "{beaconUrl}",
+      "description": "Pelagora Beacon instance",
+      "variables": {
+        "beaconUrl": {
+          "default": "http://localhost:3000",
+          "description": "The URL of your Pelagora Beacon"
+        }
+      }
+    }
+  ],
+  "paths": {
+    "/skills/reverse-auction/wants": {
+      "get": {
+        "operationId": "listWants",
+        "summary": "List wants",
+        "parameters": [
+          { "name": "status", "in": "query", "schema": { "type": "string", "enum": ["active", "fulfilled", "cancelled"] } },
+          { "name": "category", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Array of wants" } }
+      },
+      "post": {
+        "operationId": "createWant",
+        "summary": "Create a want",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["name", "maxPrice"],
+                "properties": {
+                  "name": { "type": "string" },
+                  "description": { "type": "string" },
+                  "category": { "type": "string" },
+                  "subcategory": { "type": "string" },
+                  "maxPrice": { "type": "number" },
+                  "priceCurrency": { "type": "string" },
+                  "condition": { "type": "string" },
+                  "locationCity": { "type": "string" },
+                  "locationState": { "type": "string" },
+                  "searchRadiusMiles": { "type": "number" }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "201": { "description": "Created want" } }
+      }
+    },
+    "/skills/reverse-auction/wants/{id}": {
+      "get": {
+        "operationId": "getWant",
+        "summary": "Get a want by ID",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "Want details" } }
+      },
+      "patch": {
+        "operationId": "updateWant",
+        "summary": "Update a want",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "requestBody": { "content": { "application/json": { "schema": { "type": "object" } } } },
+        "responses": { "200": { "description": "Updated want" } }
+      },
+      "delete": {
+        "operationId": "cancelWant",
+        "summary": "Cancel a want",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "Cancelled want" } }
+      }
+    },
+    "/skills/reverse-auction/bids": {
+      "get": {
+        "operationId": "listBids",
+        "summary": "List bids",
+        "parameters": [
+          { "name": "role", "in": "query", "schema": { "type": "string", "enum": ["buyer", "seller"] } },
+          { "name": "wantId", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Array of bids" } }
+      },
+      "post": {
+        "operationId": "sendBid",
+        "summary": "Send a bid on a want",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["wantId", "buyerBeaconId", "price"],
+                "properties": {
+                  "wantId": { "type": "string" },
+                  "wantName": { "type": "string" },
+                  "buyerBeaconId": { "type": "string" },
+                  "refId": { "type": "string" },
+                  "refName": { "type": "string" },
+                  "price": { "type": "number" },
+                  "priceCurrency": { "type": "string" },
+                  "message": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "201": { "description": "Created bid" } }
+      }
+    },
+    "/skills/reverse-auction/bids/{id}": {
+      "get": {
+        "operationId": "getBid",
+        "summary": "Get a bid by ID",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "Bid details" } }
+      }
+    },
+    "/skills/reverse-auction/bids/{id}/respond": {
+      "patch": {
+        "operationId": "respondToBid",
+        "summary": "Respond to a bid (accept/reject/counter)",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["status"],
+                "properties": {
+                  "status": { "type": "string", "enum": ["accepted", "rejected", "countered"] },
+                  "counterPrice": { "type": "number" },
+                  "responseMessage": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "200": { "description": "Updated bid" } }
+      }
+    },
+    "/skills/reverse-auction/bids/{id}/withdraw": {
+      "patch": {
+        "operationId": "withdrawBid",
+        "summary": "Withdraw a bid",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "Withdrawn bid" } }
+      }
+    },
+    "/skills/reverse-auction/bids/{id}/mark-sold": {
+      "patch": {
+        "operationId": "markBidSold",
+        "summary": "Mark a bid as sold (completes transaction)",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "responses": { "200": { "description": "Sold bid" } }
+      }
+    }
+  }
+}
