@@ -1,6 +1,6 @@
 {
   "name": "@pelagora/skill-reverse-auction",
-  "version": "1.0.0",
+  "version": "1.0.0-beta.1",
   "description": "Reverse auction skill for the Pelagora network — buyers post wants with budgets, sellers compete to win",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
